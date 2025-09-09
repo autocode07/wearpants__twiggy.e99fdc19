@@ -1,0 +1,10 @@
+/build/
+/dist/
+MANIFEST
+*.wpr
+*.pyc
+
+/doc/_build/
+wingdbstub.py
+.coverage
+/htmlcov/
