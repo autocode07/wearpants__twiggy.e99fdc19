@@ -160,7 +160,8 @@ class FileOutput(AsyncOutput):
         self.file.close()
 
     def _write(self, x):
-        self.file.write(x)
+        """TODO: Implement this function"""
+        pass
 
 class StreamOutput(Output):
     """Output to an externally-managed stream."""
