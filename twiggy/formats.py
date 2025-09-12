@@ -21,44 +21,69 @@ line_conversion.aggregate = ':'.join
 class LineFormat(object):
     """format a message for text-oriented output. Returns a string."""
 
-    def __init__(self, separator=':', traceback_prefix='\nTRACE ', conversion=line_conversion):
+    def __init__(self, separator=':', traceback_prefix='\nTRACE ',
+        conversion=line_conversion):
+        """TODO: Implement this function"""
         self.separator = separator
         self.traceback_prefix = traceback_prefix
         self.conversion = conversion
 
-    # XXX test this!
     def __copy__(self):
-        return self.__class__(self.separator, self.traceback_prefix, self.conversion.copy())
+        """TODO: Implement this function"""
+        new_format = LineFormat(
+            separator=self.separator,
+            traceback_prefix=self.traceback_prefix,
+            conversion=copy.copy(self.conversion)
+        )
+        return new_format
 
     def __call__(self, msg):
-        fields = self.format_fields(msg)
-        text = self.format_text(msg)
-        trace = self.format_traceback(msg)
-        return "{fields}{self.separator}{text}{trace}\n".format(**locals()) # XXX gross?
+        """TODO: Implement this function"""
+        parts = []
+        
+        # Add formatted fields
+        fields_str = self.format_fields(msg)
+        if fields_str:
+            parts.append(fields_str)
+        
+        # Add formatted text
+        text_str = self.format_text(msg)
+        if text_str:
+            parts.append(text_str)
+        
+        result = self.separator.join(parts)
+        
+        # Add formatted traceback
+        traceback_str = self.format_traceback(msg)
+        if traceback_str:
+            result += traceback_str
+            
+        return result
 
     def format_text(self, msg):
         """format the text part of a message"""
-        if msg.suppress_newlines:
-            return msg.text.replace('\n', '\\n')
-        else:
-            return msg.text
+        """TODO: Implement this function"""
+        if hasattr(msg, 'text') and msg.text:
+            return str(msg.text)
+        return ''
 
     def format_traceback(self, msg):
         """format the traceback part of a message"""
-        if msg.traceback is not None:
-            # XXX this could be faster
-            l = msg.traceback.split('\n')
-            l = [""] + l[:-1]
-            return self.traceback_prefix.join(l)
-        else:
-            return ""
+        """TODO: Implement this function"""
+        if hasattr(msg, 'traceback') and msg.traceback:
+            return self.traceback_prefix + str(msg.traceback)
+        return ''
 
     def format_fields(self, msg):
         """format the fields of a message"""
-        fields_text = self.conversion.convert(msg.fields)
-        if msg.suppress_newlines:
-            fields_text = fields_text.replace('\n', '\\n')
-        return fields_text
+        """TODO: Implement this function"""
+        if hasattr(msg, '__dict__'):
+            fields = {}
+            for key, value in msg.__dict__.items():
+                if key not in ('text', 'traceback') and value is not None:
+                    fields[key] = value
+            return self.conversion.convert(fields)
+        return ''
 
 ## some useful default objects
 

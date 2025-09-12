@@ -455,6 +455,7 @@ else:
         return unbound.im_func
 
     def create_bound_method(func, obj):
+        """TODO: Implement this function"""
         return types.MethodType(func, obj, obj.__class__)
 
     class Iterator(object):
